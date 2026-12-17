@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varna – Paints and home essentials</title>
+<meta name="claude:search" content="Sample company website for a brand that sells paints and everyday consumer products. Visitors pick a wall colour and watch a room repaint, browse paint finishes and home products, and send an enquiry. Bright, clean, colour-led design; similar to a paint brand storefront.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2226;--mute:#5d666c;--paper:#f3f4f2;--white:#fff;--line:#dcdfdc;--accent:#3d4a7a;--wall:#3d4a7a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(243,244,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 26px 'Bricolage Grotesque',sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}
+.logo i{width:22px;height:22px;border-radius:50% 50% 50% 4px;background:var(--accent);transition:background .5s}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;font-size:15px}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer;transition:background .5s}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:760px){.nav ul{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i></i>Varna</a>
+  <ul><li><a href="#paints">Paints</a></li><li><a href="#home">Home products</a></li><li><a href="#about">About</a></li></ul>
+  <a class="btn" href="#contact">Get a quote</a>
+</div></header>
+
+<style>
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800}
+.hero p.lead{margin:22px 0 28px;max-width:44ch;color:var(--mute);font-size:19px}
+.picker{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.sw{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 3px var(--paper),0 0 0 5px transparent;transition:box-shadow .2s,transform .2s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.shade{font-weight:600;min-height:28px}
+.shade small{font-weight:400;color:var(--mute);margin-left:8px}
+.room{width:100%;height:auto;display:block;border-radius:20px}
+.room .wall{fill:var(--wall);transition:fill .6s ease}
+.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Colour for every wall in the house.</h1>
+    <p class="lead">Paints that cover well and last, and the everyday products that fill the rooms you paint. Pick a shade and see the room change.</p>
+    <div class="picker" role="group" aria-label="Wall colour"></div>
+    <p class="shade" aria-live="polite"></p>
+    <div class="hero-actions"><a class="btn" href="#paints">See the paint range</a><a class="btn alt" href="#home">Browse home products</a></div>
+  </div>
+  <svg class="room" viewBox="0 0 640 520" role="img" aria-label="A living room whose wall colour changes when you pick a shade">
+    <rect class="wall" width="640" height="380"/>
+    <rect y="380" width="640" height="140" fill="#c9b79c"/>
+    <rect y="372" width="640" height="10" fill="#fff" opacity=".85"/>
+    <g><rect x="395" y="70" width="170" height="190" rx="4" fill="#fff"/><rect x="405" y="80" width="150" height="170" fill="#cfe6f0"/><path d="M480 80v170M405 165h150" stroke="#fff" stroke-width="6"/></g>
+    <g><rect x="60" y="90" width="120" height="150" fill="#fff" opacity=".92"/><rect x="72" y="102" width="96" height="126" fill="#e9b949"/><circle cx="120" cy="165" r="30" fill="#fff" opacity=".6"/></g>
+    <g><rect x="90" y="285" width="300" height="100" rx="18" fill="#2c3338"/><rect x="70" y="305" width="50" height="80" rx="16" fill="#2c3338"/><rect x="360" y="305" width="50" height="80" rx="16" fill="#2c3338"/><rect x="120" y="270" width="110" height="60" rx="14" fill="#e9b949"/><rect x="250" y="275" width="100" height="55" rx="14" fill="#f3f4f2"/><rect x="100" y="380" width="14" height="22" fill="#1d2226"/><rect x="366" y="380" width="14" height="22" fill="#1d2226"/></g>
+    <g><rect x="510" y="330" width="60" height="60" rx="6" fill="#8a5a3a"/><path d="M540 330c-30-40-20-80 0-100 20 20 30 60 0 100z" fill="#4f8a5b"/><path d="M540 330c30-30 45-60 28-90-25 18-34 52-28 90z" fill="#6aa876"/></g>
+    <ellipse cx="260" cy="470" rx="200" ry="26" fill="#000" opacity=".08"/>
+  </svg>
+</div></section>
+</main>
+
+<style>
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;max-width:16ch}
+.sec .intro{margin:16px 0 40px;color:var(--mute);max-width:52ch}
+.finishes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fin{background:var(--white);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.chip{height:200px;background:var(--accent);position:relative;transition:background .6s}
+.fin.matt .chip::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.04)}
+.fin.silk .chip::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%)}
+.fin.gloss .chip::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.65) 34%,rgba(255,255,255,.05) 40%,transparent 52%),radial-gradient(circle at 80% 85%,rgba(255,255,255,.25),transparent 40%)}
+.fin div.b{padding:24px}
+.fin h3{font-size:28px;font-weight:700;margin-bottom:6px}
+.fin p{color:var(--mute);font-size:16px}
+.fin dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:16px;font-size:15px}
+.fin dt{color:var(--mute)}.fin dd{font-weight:600}
+.uses{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+.uses span{border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:500;font-size:15px}
+@media(max-width:860px){.finishes{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="paints"><div class="wrap">
+  <h2>Paints for every surface</h2>
+  <p class="intro">Three finishes, shown here in the shade you picked above. Sample specifications; replace with the client's product data.</p>
+  <div class="finishes">
+    <article class="fin matt"><div class="chip"></div><div class="b"><h3>Matt emulsion</h3><p>A soft, flat finish that hides small wall flaws. For bedrooms and living rooms.</p><dl><dt>Coverage</dt><dd>140 sq ft per litre</dd><dt>Dry to touch</dt><dd>1 hour</dd><dt>Sizes</dt><dd>1, 4, 10, 20 L</dd></dl></div></article>
+    <article class="fin silk"><div class="chip"></div><div class="b"><h3>Silk emulsion</h3><p>A gentle sheen that wipes clean. For hallways, kids' rooms and kitchens.</p><dl><dt>Coverage</dt><dd>130 sq ft per litre</dd><dt>Dry to touch</dt><dd>1.5 hours</dd><dt>Sizes</dt><dd>1, 4, 10, 20 L</dd></dl></div></article>
+    <article class="fin gloss"><div class="chip"></div><div class="b"><h3>Gloss enamel</h3><p>A hard, shiny coat for wood and metal. For doors, grills and furniture.</p><dl><dt>Coverage</dt><dd>110 sq ft per litre</dd><dt>Dry to touch</dt><dd>4 hours</dd><dt>Sizes</dt><dd>200 ml, 1, 4 L</dd></dl></div></article>
+  </div>
+  <div class="uses"><span>Interior walls</span><span>Exterior walls</span><span>Wood and metal</span><span>Waterproofing</span><span>Primers and putty</span></div>
+</div></section>
+
+<style>
+.dark{background:var(--ink);color:#fff}
+.dark .intro{color:#aeb6bb}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod{background:#272e33;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:background .2s}
+.prod:hover{background:#2f383e}
+.prod svg{width:100%;height:130px}
+.prod h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.prod p{font-size:15px;color:#aeb6bb}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="sec dark" id="home"><div class="wrap">
+  <h2>Everything else the home needs</h2>
+  <p class="intro">Daily-use products from the same brand. Sample range; swap in real products and photos.</p>
+  <div class="grid">
+    <article class="prod"><svg viewBox="0 0 200 130"><rect x="50" y="30" width="100" height="90" rx="10" fill="#e9b949"/><rect x="60" y="14" width="80" height="22" rx="6" fill="#c8982b"/><rect x="72" y="58" width="56" height="30" rx="4" fill="#fff" opacity=".85"/></svg><h3>Storage jars</h3><p>Airtight, stackable, set of six.</p></article>
+    <article class="prod"><svg viewBox="0 0 200 130"><path d="M40 50h120l-12 70H52z" fill="#2e8b8b"/><ellipse cx="100" cy="50" rx="60" ry="12" fill="#3aa5a5"/><path d="M70 40c10-30 50-30 60 0" stroke="#fff" stroke-width="6" fill="none"/></svg><h3>Laundry baskets</h3><p>Light, tough and easy to carry.</p></article>
+    <article class="prod"><svg viewBox="0 0 200 130"><rect x="76" y="10" width="48" height="26" rx="6" fill="#b5495b"/><rect x="62" y="36" width="76" height="86" rx="14" fill="#d7677a"/><rect x="76" y="62" width="48" height="34" rx="4" fill="#fff" opacity=".85"/></svg><h3>Floor and glass cleaners</h3><p>Streak-free, with a fresh scent.</p></article>
+    <article class="prod"><svg viewBox="0 0 200 130"><circle cx="100" cy="68" r="52" fill="#8fa58a"/><circle cx="100" cy="68" r="34" fill="#a9bda4"/><circle cx="100" cy="68" r="10" fill="#f3f4f2"/></svg><h3>Dinner plates</h3><p>Dishwasher-safe, chip-resistant.</p></article>
+    <article class="prod"><svg viewBox="0 0 200 130"><rect x="84" y="8" width="14" height="70" rx="5" fill="#8a5a3a"/><rect x="66" y="70" width="50" height="40" rx="6" fill="#aab4ba"/><rect x="66" y="96" width="50" height="14" fill="#e9b949"/></svg><h3>Brushes and rollers</h3><p>For clean edges and even coats.</p></article>
+    <article class="prod"><svg viewBox="0 0 200 130"><rect x="40" y="78" width="120" height="42" rx="8" fill="#3d4a7a"/><rect x="50" y="52" width="100" height="30" rx="8" fill="#586699"/><rect x="62" y="26" width="76" height="30" rx="8" fill="#7684b3"/></svg><h3>Shoe and shelf racks</h3><p>Flat-pack, tool-free assembly.</p></article>
+    <article class="prod"><svg viewBox="0 0 200 130"><path d="M100 12c40 20 50 60 0 106-50-46-40-86 0-106z" fill="#e9b949"/><circle cx="100" cy="70" r="16" fill="#fff" opacity=".85"/></svg><h3>Lamps and lighting</h3><p>Warm LED bulbs and table lamps.</p></article>
+    <article class="prod"><svg viewBox="0 0 200 130"><rect x="46" y="30" width="108" height="76" rx="8" fill="#f3f4f2"/><path d="M46 58h108M80 30v76" stroke="#d7677a" stroke-width="8"/><path d="M46 80h108" stroke="#2e8b8b" stroke-width="8"/></svg><h3>Bed and bath linen</h3><p>Soft cotton in the same shades as our paints.</p></article>
+  </div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
+.facts h3{font-size:26px;font-weight:700;margin-bottom:8px}
+.facts p{color:var(--mute)}
+.facts div{border-top:4px solid var(--accent);padding-top:18px;transition:border-color .6s}
+@media(max-width:760px){.facts{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="sec" id="about"><div class="wrap">
+  <h2>Made to last longer than the colour trend</h2>
+  <div class="facts">
+    <div><h3>Tested in your climate</h3><p>Every paint is tested for heat, damp and sun before it reaches a shop. Sample claim; replace with real test details.</p></div>
+    <div><h3>Mixed to match</h3><p>Pick any shade at a dealer and we tint it on the spot, so a second tin always matches the first.</p></div>
+    <div><h3>One brand, one bill</h3><p>Buy paint, brushes, cleaners and decor from the same dealer, with one delivery.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--accent);color:#fff;transition:background .6s}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{max-width:12ch}
+.contact p{margin-top:16px;max-width:36ch;opacity:.9}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:13px 14px;border-radius:12px;border:0;color:var(--ink);background:#fff;width:100%}
+textarea{min-height:100px;resize:vertical}
+form .btn{background:var(--ink);justify-self:start}
+.ok{background:#fff;color:var(--ink);padding:14px 16px;border-radius:12px;font-weight:500}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="sec contact" id="contact"><div class="wrap">
+  <div><h2>Planning a project? Ask us.</h2><p>Tell us what you are painting or stocking and we will reply within one working day.</p></div>
+  <form id="f">
+    <label for="name">Your name<input id="name" required autocomplete="name"></label>
+    <label for="phone">Phone or email<input id="phone" required></label>
+    <label for="type">I am a<select id="type"><option>Homeowner</option><option>Contractor</option><option>Dealer or retailer</option></select></label>
+    <label for="msg">What do you need?<textarea id="msg"></textarea></label>
+    <button class="btn" type="submit">Send enquiry</button>
+    <p class="ok" id="ok" hidden role="status">Demo form: nothing was sent. Connect it to the client's email or CRM before launch.</p>
+  </form>
+</div></section>
+
+<style>
+footer{padding:40px 0;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span>© 2026 Varna. Placeholder brand name and content for client preview.</span><span>Paints · Home products · Dealers</span></div></footer>
+
+<script>
+const shades=[["#3d4a7a","Indigo Dusk","VR 214"],["#e2a829","Turmeric","VR 108"],["#2e8b8b","Lagoon","VR 332"],["#b5495b","Rosewood","VR 271"],["#8fa58a","Sage Leaf","VR 190"],["#e8e1d4","Lime Wash","VR 005"]];
+const root=document.documentElement,box=document.querySelector('.picker'),label=document.querySelector('.shade');
+function pick(i){const [c,n,k]=shades[i];root.style.setProperty('--wall',c);
+  const dark=i!==5;root.style.setProperty('--accent',i===5?'#3d4a7a':(i===1?'#9a6f0c':c));
+  label.innerHTML=n+'<small>'+k+'</small>';
+  box.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  document.querySelectorAll('.chip').forEach(e=>e.style.background=c);}
+shades.forEach(([c,n],i)=>{const b=document.createElement('button');b.className='sw';b.style.setProperty('--c',c);if(i===5)b.style.border='1px solid #c9c2b2';b.setAttribute('aria-label',n);b.onclick=()=>pick(i);box.appendChild(b)});
+pick(0);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.reset()});
+</script>
+</body>
+</html>
