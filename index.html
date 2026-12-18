@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Varna – Natural paints, ghee and home products</title>
-<meta name="claude:search" content="Sample company website for a brand that makes natural paints and cow-based consumer products such as ghee, dhoop and soap. Visitors pick a wall colour and watch a room repaint, browse the paint range and products, and send an enquiry. Earthy, colour-led design, like a natural paint brand storefront.">
+<title>Abhivrudhi Herbals – Stevia sugar free tea, coffee, fig rolls and more</title>
+<meta name="claude:search" content="Company website for Abhivrudhi Herbals (AHPL), a Bangalore brand of stevia-sweetened sugar free tea, coffee, fig rolls, chikki, stevia sweeteners and turmeric, with a small paints range. Browse product photos with filters, try wall colours on a room, and send an enquiry. Fresh green and clean layout, like a food and wellness brand storefront.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d2226;--mute:#5d666c;--paper:#f3f4f2;--white:#fff;--line:#dcdfdc;--accent:#3d4a7a;--wall:#3d4a7a}
+:root{--ink:#1d2226;--mute:#5d666c;--paper:#f3f4f0;--white:#fff;--line:#dcdfd9;--accent:#1f7a3d;--berry:#7a1f3d;--wall:#3d4a7a}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font:400 17px/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
@@ -23,142 +23,158 @@ a{color:inherit}
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:10;background:rgba(243,244,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font:800 26px 'Bricolage Grotesque',sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}
-.logo i{width:22px;height:22px;border-radius:50% 50% 50% 4px;background:var(--accent);transition:background .5s}
+.nav{position:sticky;top:0;z-index:10;background:rgba(243,244,240,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:800 22px 'Bricolage Grotesque',sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.02em;line-height:1}
+.logo b{background:var(--accent);color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:12px;letter-spacing:0}
 .nav ul{display:flex;gap:28px;list-style:none;padding:0}
 .nav ul a{text-decoration:none;font-weight:500;font-size:15px}
 .nav ul a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer;transition:background .5s}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer}
 .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-@media(max-width:760px){.nav ul{display:none}}
+@media(max-width:820px){.nav ul{display:none}.logo span{font-size:18px}}
 </style>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#top"><i></i>Varna</a>
-  <ul><li><a href="#paints">Paints</a></li><li><a href="#home">Ghee and products</a></li><li><a href="#about">About</a></li></ul>
-  <a class="btn" href="#contact">Get a quote</a>
+  <a class="logo" href="#top"><b>AHPL</b><span>Abhivrudhi Herbals</span></a>
+  <ul><li><a href="#products">Products</a></li><li><a href="#paints">Paints</a></li><li><a href="#about">About</a></li></ul>
+  <a class="btn" href="#contact">Contact us</a>
 </div></header>
 
 <style>
-.hero{padding:56px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800}
+.hero{padding:56px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,86px);font-weight:800}
 .hero p.lead{margin:22px 0 28px;max-width:44ch;color:var(--mute);font-size:19px}
-.picker{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-.sw{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 3px var(--paper),0 0 0 5px transparent;transition:box-shadow .2s,transform .2s}
-.sw:hover{transform:scale(1.08)}
-.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
-.shade{font-weight:600;min-height:28px}
-.shade small{font-weight:400;color:var(--mute);margin-left:8px}
-.room{width:100%;height:auto;display:block;border-radius:20px}
-.room .wall{fill:var(--wall);transition:fill .6s ease}
-.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.collage figure{border-radius:18px;overflow:hidden;background:#e4e7e1;aspect-ratio:3/4;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.collage figure:nth-child(2){margin-top:44px}
+.collage figure:nth-child(3){margin-top:16px}
+.collage img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 </style>
 <main id="top">
 <section class="hero"><div class="wrap">
   <div>
-    <h1>Natural paint for walls that breathe.</h1>
-    <p class="lead">Natural paints for your walls, and pure ghee and daily-use products for your home. Pick a shade and see the room change.</p>
-    <div class="picker" role="group" aria-label="Wall colour"></div>
-    <p class="shade" aria-live="polite"></p>
-    <div class="hero-actions"><a class="btn" href="#paints">See the paint range</a><a class="btn alt" href="#home">Browse home products</a></div>
+    <h1>Sweetness, without the sugar.</h1>
+    <p class="lead">Tea, coffee, fig rolls and chikki sweetened with stevia, made by Abhivrudhi Herbals in Bangalore.</p>
+    <div class="hero-actions"><a class="btn" href="#products">See our products</a><a class="btn alt" href="#contact">Become a dealer</a></div>
   </div>
-  <svg class="room" viewBox="0 0 640 520" role="img" aria-label="A living room whose wall colour changes when you pick a shade">
-    <rect class="wall" width="640" height="380"/>
-    <rect y="380" width="640" height="140" fill="#c9b79c"/>
-    <rect y="372" width="640" height="10" fill="#fff" opacity=".85"/>
-    <g><rect x="395" y="70" width="170" height="190" rx="4" fill="#fff"/><rect x="405" y="80" width="150" height="170" fill="#cfe6f0"/><path d="M480 80v170M405 165h150" stroke="#fff" stroke-width="6"/></g>
-    <g><rect x="60" y="90" width="120" height="150" fill="#fff" opacity=".92"/><rect x="72" y="102" width="96" height="126" fill="#e9b949"/><circle cx="120" cy="165" r="30" fill="#fff" opacity=".6"/></g>
-    <g><rect x="90" y="285" width="300" height="100" rx="18" fill="#2c3338"/><rect x="70" y="305" width="50" height="80" rx="16" fill="#2c3338"/><rect x="360" y="305" width="50" height="80" rx="16" fill="#2c3338"/><rect x="120" y="270" width="110" height="60" rx="14" fill="#e9b949"/><rect x="250" y="275" width="100" height="55" rx="14" fill="#f3f4f2"/><rect x="100" y="380" width="14" height="22" fill="#1d2226"/><rect x="366" y="380" width="14" height="22" fill="#1d2226"/></g>
-    <g><rect x="510" y="330" width="60" height="60" rx="6" fill="#8a5a3a"/><path d="M540 330c-30-40-20-80 0-100 20 20 30 60 0 100z" fill="#4f8a5b"/><path d="M540 330c30-30 45-60 28-90-25 18-34 52-28 90z" fill="#6aa876"/></g>
-    <ellipse cx="260" cy="470" rx="200" ry="26" fill="#000" opacity=".08"/>
-  </svg>
+  <div class="collage" aria-label="Product photos">
+    <figure><img src="images/coffee-50g.jpg" alt="Sugar free coffee, 50 gram pouch"></figure>
+    <figure><img src="images/tea-100g.jpg" alt="Sugar free tea, 100 gram pouch"></figure>
+    <figure><img src="images/no2sugar.jpg" alt="No 2 Sugar stevia drops in two bottle sizes"></figure>
+  </div>
 </div></section>
 </main>
 
 <style>
 .sec{padding:88px 0}
-.sec h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;max-width:16ch}
-.sec .intro{margin:16px 0 40px;color:var(--mute);max-width:52ch}
-.finishes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.fin{background:var(--white);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.chip{height:230px;display:grid;place-items:center;background:var(--accent);position:relative;transition:background .6s}
-.tin{width:140px;height:auto;position:relative;z-index:1}
-.fin.matt .chip::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.04)}
-.fin.silk .chip::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%)}
-.fin.gloss .chip::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.65) 34%,rgba(255,255,255,.05) 40%,transparent 52%),radial-gradient(circle at 80% 85%,rgba(255,255,255,.25),transparent 40%)}
-.fin div.b{padding:24px}
-.fin h3{font-size:28px;font-weight:700;margin-bottom:6px}
-.fin p{color:var(--mute);font-size:16px}
-.fin dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:16px;font-size:15px}
-.fin dt{color:var(--mute)}.fin dd{font-weight:600}
-.uses{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
-.uses span{border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:500;font-size:15px}
-@media(max-width:860px){.finishes{grid-template-columns:1fr}}
+.sec h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;max-width:18ch}
+.sec .intro{margin:16px 0 28px;color:var(--mute);max-width:54ch}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.filters button{font:500 15px Figtree,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--white);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card .ph{aspect-ratio:3/4;background:#e4e7e1}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .ph.wide img{object-fit:contain;background:#dfe2dc}
+.card .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.card p{font-size:15px;color:var(--mute)}
+.card .pr{margin-top:auto;padding-top:10px;font-weight:600;color:var(--berry)}
+.note{margin-top:28px;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}.card h3{font-size:17px}}
 </style>
-<section class="sec" id="paints"><div class="wrap">
-  <h2>Natural paints for every wall</h2>
-  <p class="intro">Made with natural ingredients, binders and mineral pigments. Shown in the shade you picked above. Specifications are samples; replace them with the client's tested data.</p>
-  <div class="finishes">
-    <article class="fin matt"><div class="chip"><svg class="tin" viewBox="0 0 160 190" aria-hidden="true"><defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#9aa3a8"/><stop offset=".35" stop-color="#e9edef"/><stop offset=".7" stop-color="#b7bfc4"/><stop offset="1" stop-color="#8b949a"/></linearGradient></defs><ellipse cx="80" cy="178" rx="66" ry="9" fill="#000" opacity=".18"/><rect x="20" y="40" width="120" height="132" rx="8" fill="url(#mt)"/><rect x="26" y="70" width="108" height="76" fill="#fff"/><rect x="26" y="70" width="108" height="14" style="fill:var(--wall);transition:fill .6s"/><text x="80" y="115" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="22" fill="#1d2226">Varna</text><circle cx="80" cy="134" r="5" style="fill:var(--wall);transition:fill .6s"/><ellipse cx="80" cy="40" rx="62" ry="12" fill="#c9d0d4"/><ellipse cx="80" cy="38" rx="52" ry="8" style="fill:var(--wall);transition:fill .6s"/><path d="M60 38c0 16 6 20 10 20s6-8 4-20z" style="fill:var(--wall);transition:fill .6s"/><path d="M60 20c0-10 40-10 40 0" stroke="#7d868b" stroke-width="5" fill="none"/></svg></div><div class="b"><h3>Natural distemper</h3><p>A soft matt powder paint you mix with water. For interior walls and ceilings.</p><dl><dt>Coverage</dt><dd>100 sq ft per kg</dd><dt>Dry to touch</dt><dd>1 hour</dd><dt>Sizes</dt><dd>1, 5, 20 kg</dd></dl></div></article>
-    <article class="fin silk"><div class="chip"><svg class="tin" viewBox="0 0 160 190" aria-hidden="true"><defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#9aa3a8"/><stop offset=".35" stop-color="#e9edef"/><stop offset=".7" stop-color="#b7bfc4"/><stop offset="1" stop-color="#8b949a"/></linearGradient></defs><ellipse cx="80" cy="178" rx="66" ry="9" fill="#000" opacity=".18"/><rect x="20" y="40" width="120" height="132" rx="8" fill="url(#mt)"/><rect x="26" y="70" width="108" height="76" fill="#fff"/><rect x="26" y="70" width="108" height="14" style="fill:var(--wall);transition:fill .6s"/><text x="80" y="115" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="22" fill="#1d2226">Varna</text><circle cx="80" cy="134" r="5" style="fill:var(--wall);transition:fill .6s"/><ellipse cx="80" cy="40" rx="62" ry="12" fill="#c9d0d4"/><ellipse cx="80" cy="38" rx="52" ry="8" style="fill:var(--wall);transition:fill .6s"/><path d="M60 38c0 16 6 20 10 20s6-8 4-20z" style="fill:var(--wall);transition:fill .6s"/><path d="M60 20c0-10 40-10 40 0" stroke="#7d868b" stroke-width="5" fill="none"/></svg></div><div class="b"><h3>Natural emulsion</h3><p>A ready-to-use paint with a gentle sheen. For living rooms, bedrooms and exteriors.</p><dl><dt>Coverage</dt><dd>120 sq ft per litre</dd><dt>Dry to touch</dt><dd>2 hours</dd><dt>Sizes</dt><dd>1, 4, 10, 20 L</dd></dl></div></article>
-    <article class="fin matt"><div class="chip"><svg class="tin" viewBox="0 0 160 190" aria-hidden="true"><defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#9aa3a8"/><stop offset=".35" stop-color="#e9edef"/><stop offset=".7" stop-color="#b7bfc4"/><stop offset="1" stop-color="#8b949a"/></linearGradient></defs><ellipse cx="80" cy="178" rx="66" ry="9" fill="#000" opacity=".18"/><rect x="20" y="40" width="120" height="132" rx="8" fill="url(#mt)"/><rect x="26" y="70" width="108" height="76" fill="#fff"/><rect x="26" y="70" width="108" height="14" style="fill:var(--wall);transition:fill .6s"/><text x="80" y="115" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="22" fill="#1d2226">Varna</text><circle cx="80" cy="134" r="5" style="fill:var(--wall);transition:fill .6s"/><ellipse cx="80" cy="40" rx="62" ry="12" fill="#c9d0d4"/><ellipse cx="80" cy="38" rx="52" ry="8" style="fill:var(--wall);transition:fill .6s"/><path d="M60 38c0 16 6 20 10 20s6-8 4-20z" style="fill:var(--wall);transition:fill .6s"/><path d="M60 20c0-10 40-10 40 0" stroke="#7d868b" stroke-width="5" fill="none"/></svg></div><div class="b"><h3>Natural primer</h3><p>A base coat that seals the wall before you paint. For new and old plaster.</p><dl><dt>Coverage</dt><dd>140 sq ft per litre</dd><dt>Dry to touch</dt><dd>1 hour</dd><dt>Sizes</dt><dd>1, 4, 10, 20 L</dd></dl></div></article>
+<section class="sec" id="products"><div class="wrap">
+  <h2>Our products</h2>
+  <p class="intro">Everyday foods and sweeteners made with stevia. Prices are the MRP printed on each pack, including all taxes.</p>
+  <div class="filters" role="group" aria-label="Filter products">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="drink">Tea and coffee</button><button aria-pressed="false" data-f="sweet">Sweeteners</button><button aria-pressed="false" data-f="snack">Sweets and snacks</button><button aria-pressed="false" data-f="other">Spices and more</button>
   </div>
-  <div class="uses"><span>Interior walls</span><span>Exterior walls</span><span>Ceilings</span><span>Primer</span><span>Custom shades</span></div>
+  <div class="grid">
+    <article class="card" data-c="drink"><div class="ph"><img loading="lazy" src="images/coffee-50g.jpg" alt="Sugar free coffee 50 gram pouch"></div><div class="tx"><h3>Sugar free coffee</h3><p>Coffee powder blended with stevia. One teaspoon makes a cup. 50 g.</p><span class="pr">₹60</span></div></article>
+    <article class="card" data-c="drink"><div class="ph"><img loading="lazy" src="images/coffee-sachet.jpg" alt="Sugar free coffee 5 gram sachet"></div><div class="tx"><h3>Sugar free coffee sachet</h3><p>A 5 g sachet that makes two cups.</p><span class="pr">₹10</span></div></article>
+    <article class="card" data-c="drink"><div class="ph"><img loading="lazy" src="images/tea-100g.jpg" alt="Sugar free tea 100 gram pouch"></div><div class="tx"><h3>Sugar free tea</h3><p>Tea powder blended with stevia. One teaspoon makes a cup. 100 g.</p><span class="pr">₹100</span></div></article>
+    <article class="card" data-c="drink"><div class="ph"><img loading="lazy" src="images/tea-sachet.jpg" alt="Sugar free tea 8 gram sachet"></div><div class="tx"><h3>Sugar free tea sachet</h3><p>An 8 g sachet that makes two cups.</p><span class="pr">₹10</span></div></article>
+    <article class="card" data-c="sweet"><div class="ph"><img loading="lazy" src="images/no2sugar.jpg" alt="No 2 Sugar stevia drops, small and large bottle"></div><div class="tx"><h3>No 2 Sugar</h3><p>Natural stevia sweetener with zero calories, in liquid, powder and tablet forms.</p><span class="pr">Ask for price</span></div></article>
+    <article class="card" data-c="sweet"><div class="ph"><img loading="lazy" src="images/true-stevia.jpg" alt="True Stevia liquid in a large bottle"></div><div class="tx"><h3>True Stevia</h3><p>Zero-calorie stevia liquid in a large bottle for the whole family.</p><span class="pr">Ask for price</span></div></article>
+    <article class="card" data-c="snack"><div class="ph wide"><img loading="lazy" src="images/fig-box.jpg" alt="Sugar free fig roll in a 200 gram box"></div><div class="tx"><h3>Fig roll, 200 g box</h3><p>Fig fruit and stevia, with no added sugar.</p><span class="pr">₹215</span></div></article>
+    <article class="card" data-c="snack"><div class="ph"><img loading="lazy" src="images/fig-50g.jpg" alt="Sugar free fig roll 50 gram pouch"></div><div class="tx"><h3>Fig roll, 50 g pouch</h3><p>The same fig roll in a pouch you can carry.</p><span class="pr">₹60</span></div></article>
+    <article class="card" data-c="snack"><div class="ph"><img loading="lazy" src="images/fig-12g.jpg" alt="Sugar free fig roll 12 gram pack"></div><div class="tx"><h3>Fig roll, 12 g pack</h3><p>A single-serve pack for a quick bite.</p><span class="pr">₹15</span></div></article>
+    <article class="card" data-c="snack"><div class="ph"><img loading="lazy" src="images/chikki.jpg" alt="Sugar free peanut chikki with spirulina"></div><div class="tx"><h3>Peanut chikki</h3><p>Peanut and spirulina chikki sweetened with stevia. 15 g.</p><span class="pr">₹10</span></div></article>
+    <article class="card" data-c="other"><div class="ph"><img loading="lazy" src="images/turmeric.jpg" alt="Lakhadong turmeric 100 gram pouch"></div><div class="tx"><h3>Lakhadong turmeric</h3><p>Turmeric from the Jaintia Hills of Meghalaya. 100 g.</p><span class="pr">₹200</span></div></article>
+    <article class="card" data-c="other"><div class="ph"><img loading="lazy" src="images/supari.jpg" alt="Divine health care supari in a 20 gram jar"></div><div class="tx"><h3>Divine health care supari</h3><p>Herbal supari in a 20 g jar.</p><span class="pr">₹70</span></div></article>
+  </div>
+  <p class="note">Prices are from the pack labels in the photos and may have changed. Confirm current prices with the client.</p>
 </div></section>
 
 <style>
 .dark{background:var(--ink);color:#fff}
 .dark .intro{color:#aeb6bb}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.prod{background:#272e33;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:background .2s}
-.prod:hover{background:#2f383e}
-.prod svg{width:100%;height:140px;border-radius:12px;padding:8px;background:radial-gradient(circle at 50% 45%,#46525a 0,#2d363c 75%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
-.prod h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
-.prod p{font-size:15px;color:#aeb6bb}
-@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.paint{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.room{width:100%;height:auto;display:block;border-radius:20px}
+.room .wall{fill:var(--wall);transition:fill .6s ease}
+.picker{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px}
+.sw{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 3px var(--ink),0 0 0 5px transparent;transition:box-shadow .2s,transform .2s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink),0 0 0 5px #fff}
+.shade{font-weight:600;min-height:28px}
+.shade small{font-weight:400;color:#aeb6bb;margin-left:8px}
+.finish{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.finish div{border-radius:14px;overflow:hidden;background:#272e33;font-size:15px}
+.finish i{display:block;height:64px;background:var(--wall);position:relative;transition:background .6s}
+.finish .s::after,.finish .g::after{content:"";position:absolute;inset:0}
+.finish .s::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%)}
+.finish .g::after{background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.65) 34%,rgba(255,255,255,.05) 40%,transparent 52%)}
+.finish b{display:block;padding:10px 12px;font-weight:600}
+@media(max-width:860px){.paint{grid-template-columns:1fr}}
 </style>
-<section class="sec dark" id="home"><div class="wrap">
-  <h2>From our cows to your home</h2>
-  <p class="intro">Ghee and everyday products made from cow-based ingredients. Sample range; swap in the client's real products and photos.</p>
-  <div class="grid">
-    <article class="prod"><svg viewBox="0 0 200 130"><rect x="50" y="34" width="100" height="86" rx="12" fill="#e9b949"/><rect x="58" y="16" width="84" height="24" rx="6" fill="#8a5a3a"/><rect x="72" y="62" width="56" height="34" rx="4" fill="#fff" opacity=".88"/></svg><h3>Desi cow ghee</h3><p>Slow-churned ghee in glass jars, 250 ml to 1 L.</p></article>
-    <article class="prod"><svg viewBox="0 0 200 130"><path d="M100 12c40 20 50 60 0 106-50-46-40-86 0-106z" fill="#e9b949"/><circle cx="100" cy="70" r="16" fill="#fff" opacity=".85"/></svg><h3>Ghee diyas and wicks</h3><p>Cotton wicks ready for daily puja.</p></article>
-    <article class="prod"><svg viewBox="0 0 200 130"><path d="M60 118L100 20M80 118L120 28M100 118L140 36" stroke="#8a5a3a" stroke-width="8" stroke-linecap="round"/><path d="M100 20c-8-8 8-14 0-24M120 28c-8-8 8-14 0-24" stroke="#aab4ba" stroke-width="3" fill="none" stroke-linecap="round" transform="translate(0 12)"/></svg><h3>Dhoop and incense</h3><p>Hand-rolled dhoop in four fragrances.</p></article>
-    <article class="prod"><svg viewBox="0 0 200 130"><rect x="46" y="44" width="108" height="64" rx="22" fill="#8fa58a"/><rect x="58" y="56" width="84" height="40" rx="16" fill="#a9bda4"/></svg><h3>Cow milk soap</h3><p>Handmade bars with neem and tulsi.</p></article>
-    <article class="prod"><svg viewBox="0 0 200 130"><circle cx="100" cy="68" r="52" fill="#8a5a3a"/><circle cx="100" cy="68" r="36" fill="#9c6b49"/><circle cx="100" cy="68" r="14" fill="#7a4d30"/></svg><h3>Havan cakes</h3><p>Dried cakes for havan and fuel.</p></article>
-    <article class="prod"><svg viewBox="0 0 200 130"><rect x="76" y="10" width="48" height="26" rx="6" fill="#2e8b8b"/><rect x="62" y="36" width="76" height="86" rx="14" fill="#3aa5a5"/><rect x="76" y="62" width="48" height="34" rx="4" fill="#fff" opacity=".85"/></svg><h3>Floor cleaner</h3><p>Plant-based cleaner with cow urine distillate.</p></article>
-    <article class="prod"><svg viewBox="0 0 200 130"><path d="M100 120V50" stroke="#4f8a5b" stroke-width="8"/><path d="M100 70c-40-4-50-34-46-50 34 0 46 22 46 50zM100 56c36-2 48-28 44-44-32 0-44 20-44 44z" fill="#6aa876"/><rect x="60" y="104" width="80" height="16" rx="4" fill="#8a5a3a"/></svg><h3>Vermicompost</h3><p>Natural soil food for gardens, 1 to 20 kg.</p></article>
-    <article class="prod"><svg viewBox="0 0 200 130"><rect x="40" y="40" width="120" height="70" rx="10" fill="#b5495b"/><rect x="40" y="40" width="120" height="22" rx="10" fill="#d7677a"/><rect x="78" y="70" width="44" height="26" rx="4" fill="#fff" opacity=".85"/></svg><h3>Gift hampers</h3><p>Ghee, dhoop and soap in a reusable box.</p></article>
+<section class="sec dark" id="paints"><div class="wrap">
+  <h2>Paints for your walls</h2>
+  <p class="intro">Pick a shade and see the room change. Colours and finishes here are samples; replace them with the client's paint range.</p>
+  <div class="paint">
+    <svg class="room" viewBox="0 0 640 520" role="img" aria-label="A living room whose wall colour changes when you pick a shade">
+      <rect class="wall" width="640" height="380"/><rect y="380" width="640" height="140" fill="#c9b79c"/><rect y="372" width="640" height="10" fill="#fff" opacity=".85"/>
+      <g><rect x="395" y="70" width="170" height="190" rx="4" fill="#fff"/><rect x="405" y="80" width="150" height="170" fill="#cfe6f0"/><path d="M480 80v170M405 165h150" stroke="#fff" stroke-width="6"/></g>
+      <g><rect x="60" y="90" width="120" height="150" fill="#fff" opacity=".92"/><rect x="72" y="102" width="96" height="126" fill="#e9b949"/><circle cx="120" cy="165" r="30" fill="#fff" opacity=".6"/></g>
+      <g><rect x="90" y="285" width="300" height="100" rx="18" fill="#2c3338"/><rect x="70" y="305" width="50" height="80" rx="16" fill="#2c3338"/><rect x="360" y="305" width="50" height="80" rx="16" fill="#2c3338"/><rect x="120" y="270" width="110" height="60" rx="14" fill="#e9b949"/><rect x="250" y="275" width="100" height="55" rx="14" fill="#f3f4f2"/><rect x="100" y="380" width="14" height="22" fill="#1d2226"/><rect x="366" y="380" width="14" height="22" fill="#1d2226"/></g>
+      <g><rect x="510" y="330" width="60" height="60" rx="6" fill="#8a5a3a"/><path d="M540 330c-30-40-20-80 0-100 20 20 30 60 0 100z" fill="#4f8a5b"/><path d="M540 330c30-30 45-60 28-90-25 18-34 52-28 90z" fill="#6aa876"/></g>
+      <ellipse cx="260" cy="470" rx="200" ry="26" fill="#000" opacity=".08"/>
+    </svg>
+    <div>
+      <div class="picker" role="group" aria-label="Wall colour"></div>
+      <p class="shade" aria-live="polite"></p>
+      <div class="finish"><div><i></i><b>Matt</b></div><div><i class="s"></i><b>Silk</b></div><div><i class="g"></i><b>Gloss</b></div></div>
+    </div>
   </div>
 </div></section>
 
 <style>
-.sceneBox{margin-top:32px;border-radius:20px;overflow:hidden}.scene{display:block;width:100%;height:auto}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
 .facts h3{font-size:26px;font-weight:700;margin-bottom:8px}
 .facts p{color:var(--mute)}
-.facts div{border-top:4px solid var(--accent);padding-top:18px;transition:border-color .6s}
+.facts div{border-top:4px solid var(--accent);padding-top:18px}
 @media(max-width:760px){.facts{grid-template-columns:1fr;gap:28px}}
 </style>
 <section class="sec" id="about"><div class="wrap">
-  <h2>Rooted in the gaushala</h2>
-  <div class="sceneBox"><svg class="scene" viewBox="0 0 1000 300" role="img" aria-label="Illustration of a gaushala with a barn and cows in a field"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a8"/><stop offset="1" stop-color="#fcf3e0"/></linearGradient><g id="cow"><rect x="-70" y="-35" width="140" height="70" rx="30" fill="#fbf7ef"/><ellipse cx="-28" cy="-10" rx="18" ry="13" fill="#8a5a3a"/><ellipse cx="28" cy="8" rx="16" ry="12" fill="#8a5a3a"/><g fill="#fbf7ef"><rect x="-56" y="25" width="13" height="45" rx="4"/><rect x="-32" y="25" width="13" height="45" rx="4"/><rect x="24" y="25" width="13" height="45" rx="4"/><rect x="46" y="25" width="13" height="45" rx="4"/></g><g fill="#3a2a20"><rect x="-56" y="63" width="13" height="7"/><rect x="-32" y="63" width="13" height="7"/><rect x="24" y="63" width="13" height="7"/><rect x="46" y="63" width="13" height="7"/></g><path d="M68 -22q24 10 16 52" stroke="#fbf7ef" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="84" cy="34" rx="6" ry="9" fill="#8a5a3a"/><rect x="-112" y="-32" width="52" height="46" rx="20" fill="#fbf7ef"/><ellipse cx="-102" cy="6" rx="15" ry="10" fill="#e8b7a8"/><circle cx="-92" cy="-14" r="3.5" fill="#1d2226"/><ellipse cx="-70" cy="-30" rx="13" ry="6" fill="#e8b7a8" transform="rotate(-20 -70 -30)"/><path d="M-96 -32q-4-14 4-18M-76 -34q2-14 10-14" stroke="#e9d9b0" stroke-width="5" fill="none" stroke-linecap="round"/></g></defs><rect width="1000" height="300" fill="url(#sky)"/><circle cx="800" cy="95" r="70" fill="#e9b949" opacity=".2"/><circle cx="800" cy="95" r="48" fill="#e9b949"/><path d="M0 190q150-70 320-20t330-10 350 10v130H0z" fill="#a9bda4"/><path d="M0 230q200-50 420-10t580-20v100H0z" fill="#8fa58a"/><rect y="255" width="1000" height="45" fill="#6e9a63"/><rect x="70" y="140" width="190" height="125" fill="#b5495b"/><path d="M58 146L165 80l107 66z" fill="#7a2f3d"/><rect x="135" y="185" width="60" height="80" fill="#f3f4f2"/><path d="M135 185l60 80M195 185l-60 80" stroke="#b5495b" stroke-width="4"/><rect x="340" y="235" width="8" height="30" fill="#6b4a32"/><circle cx="344" cy="222" r="28" fill="#4f8a5b"/><use href="#cow" transform="translate(580 205)"/><use href="#cow" transform="translate(830 235) scale(.7)"/></svg></div>
+  <h2>Stay healthy with stevia</h2>
   <div class="facts">
-    <div><h3>Made from the cow</h3><p>Our paints and products use natural ingredients and dairy from our own gaushala, with nothing wasted. Sample copy; replace with the client's story.</p></div>
-    <div><h3>Mixed to match</h3><p>Pick any shade at a dealer and we tint it on the spot, so a second pack always matches the first.</p></div>
-    <div><h3>One brand, one delivery</h3><p>Buy paint, ghee and home products from the same dealer, in one order.</p></div>
+    <div><h3>Stevia in every pack</h3><p>Our tea, coffee, fig rolls and chikki use stevia as the sweetener, so there is no added sugar to stir in.</p></div>
+    <div><h3>Licensed and labelled</h3><p>Every pack carries an FSSAI licence number, batch number, dates and MRP.</p></div>
+    <div><h3>Made in Bangalore</h3><p>Abhivrudhi Herbals Pvt. Ltd. is based in Bangalore and sells through dealers and direct orders.</p></div>
   </div>
 </div></section>
 
 <style>
-.contact{background:var(--accent);color:#fff;transition:background .6s}
+.contact{background:var(--accent);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .contact h2{max-width:12ch}
-.contact p{margin-top:16px;max-width:36ch;opacity:.9}
+.contact p{margin-top:16px;max-width:38ch;opacity:.95}
+.contact .ph{font:700 28px 'Bricolage Grotesque',sans-serif;margin-top:20px;opacity:1}
 form{display:grid;gap:14px}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:13px 14px;border-radius:12px;border:0;color:var(--ink);background:#fff;width:100%}
@@ -168,11 +184,11 @@ form .btn{background:var(--ink);justify-self:start}
 @media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
 </style>
 <section class="sec contact" id="contact"><div class="wrap">
-  <div><h2>Planning a project? Ask us.</h2><p>Tell us what you are painting or stocking and we will reply within one working day.</p></div>
+  <div><h2>Order or become a dealer</h2><p>Tell us what you need and we will reply within one working day. Or call customer care.</p><p class="ph">94480 41257</p></div>
   <form id="f">
     <label for="name">Your name<input id="name" required autocomplete="name"></label>
     <label for="phone">Phone or email<input id="phone" required></label>
-    <label for="type">I am a<select id="type"><option>Homeowner</option><option>Contractor</option><option>Dealer or retailer</option></select></label>
+    <label for="type">I am a<select id="type"><option>Customer</option><option>Dealer or retailer</option><option>Distributor</option></select></label>
     <label for="msg">What do you need?<textarea id="msg"></textarea></label>
     <button class="btn" type="submit">Send enquiry</button>
     <p class="ok" id="ok" hidden role="status">Demo form: nothing was sent. Connect it to the client's email or CRM before launch.</p>
@@ -183,18 +199,16 @@ form .btn{background:var(--ink);justify-self:start}
 footer{padding:40px 0;font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
-<footer><div class="wrap"><span>© 2026 Varna. Placeholder brand name and content for client preview.</span><span>Natural paints · Ghee · Home products · Dealers</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Abhivrudhi Herbals Pvt. Ltd., Bangalore 560 061. FSSAI Lic. 11217313000078</span><span>Customer care 94480 41257</span></div></footer>
 
 <script>
 const shades=[["#3d4a7a","Indigo","VR 214"],["#e2a829","Haldi","VR 108"],["#2e8b8b","Neem Teal","VR 332"],["#b5495b","Madder Rose","VR 271"],["#8fa58a","Tulsi Green","VR 190"],["#e8e1d4","Lime Wash","VR 005"]];
 const root=document.documentElement,box=document.querySelector('.picker'),label=document.querySelector('.shade');
-function pick(i){const [c,n,k]=shades[i];root.style.setProperty('--wall',c);
-  const dark=i!==5;root.style.setProperty('--accent',i===5?'#3d4a7a':(i===1?'#9a6f0c':c));
-  label.innerHTML=n+'<small>'+k+'</small>';
-  box.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  document.querySelectorAll('.chip').forEach(e=>e.style.background=c);}
-shades.forEach(([c,n],i)=>{const b=document.createElement('button');b.className='sw';b.style.setProperty('--c',c);if(i===5)b.style.border='1px solid #c9c2b2';b.setAttribute('aria-label',n);b.onclick=()=>pick(i);box.appendChild(b)});
+function pick(i){const [c,n,k]=shades[i];root.style.setProperty('--wall',c);label.innerHTML=n+'<small>'+k+'</small>';box.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));}
+shades.forEach(([c,n],i)=>{const b=document.createElement('button');b.className='sw';b.style.setProperty('--c',c);b.setAttribute('aria-label',n);b.onclick=()=>pick(i);box.appendChild(b)});
 pick(0);
+const fb=document.querySelectorAll('.filters button');
+fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.card').forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f)});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.reset()});
 </script>
 </body>
