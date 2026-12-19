@@ -13,7 +13,7 @@ export function ShopProvider({ children }) {
   useEffect(() => { api.get('/config').then(setConfig).catch(() => {}); }, []);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2400); return () => clearTimeout(t); }, [toast]);
 
-  const key = i => `${i.productId}|${i.variant}|${i.shade?.id || ''}`;
+  const key = i => `${i.productId}|${i.variant}|${i.shade?.id || i.shade?.hex || ''}`;
   const add = (item) => {
     setItems(cur => {
       const k = key(item); const f = cur.find(x => key(x) === k);

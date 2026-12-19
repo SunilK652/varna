@@ -23,7 +23,7 @@ export default function Checkout() {
   async function submit(e) {
     e.preventDefault(); setErr(''); setBusy(true);
     try {
-      const r = await api.post('/orders', { customer: f, paymentMethod: method, items: items.map(i => ({ productId: i.productId, variant: i.variant, qty: i.qty, shadeId: i.shade?.id })) });
+      const r = await api.post('/orders', { customer: f, paymentMethod: method, items: items.map(i => ({ productId: i.productId, variant: i.variant, qty: i.qty, shadeId: i.shade?.id, customHex: i.shade?.custom ? i.shade.hex : undefined })) });
       const done = () => { clear(); nav(`/order/${r.orderNo}`, { state: { phone: f.phone } }); };
       if (r.razorpay) {
         await loadRazorpay();
@@ -62,7 +62,7 @@ export default function Checkout() {
       </div>
       <aside className="sum">
         <h2>Your order</h2>
-        {items.map(i => <div className="row" key={i.productId + i.variant + (i.shade?.id || '')}><span>{i.name} ({i.variant}{i.shade ? ', ' + i.shade.name : ''}) × {i.qty}</span><span>{rupees(i.price * i.qty)}</span></div>)}
+        {items.map(i => <div className="row" key={i.productId + i.variant + (i.shade?.id || i.shade?.hex || '')}><span>{i.name} ({i.variant}{i.shade ? ', ' + i.shade.name : ''}) × {i.qty}</span><span>{rupees(i.price * i.qty)}</span></div>)}
         <div className="row" style={{ borderTop: '1px solid var(--line)', marginTop: 8 }}><span>Shipping</span><span>{shipping ? rupees(shipping) : 'Free'}</span></div>
         <div className="row tot"><span>Total</span><span>{rupees(total)}</span></div>
         <button className="btn dark" disabled={busy}>{busy ? 'Placing order…' : method === 'online' ? 'Pay ' + rupees(total) : 'Place order'}</button>

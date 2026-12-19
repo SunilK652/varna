@@ -74,9 +74,14 @@ app.post('/api/orders', orderLimiter, async (req, res) => {
     if (!(qty >= 1 && qty <= 50)) return bad(res, 'Quantity must be between 1 and 50.');
     let shade = null;
     if (p.type === 'paint') {
-      const s = db.prepare('SELECT id,name,code,hex FROM shades WHERE id=? AND active=1').get(Number(it.shadeId));
-      if (!s) return bad(res, `Choose a colour for ${p.name}.`);
-      shade = s;
+      if (/^#[0-9a-fA-F]{6}$/.test(String(it.customHex || ''))) {
+        const hx = String(it.customHex).toLowerCase();
+        shade = { id: null, name: 'Custom colour', code: hx.toUpperCase(), hex: hx, custom: true };
+      } else {
+        const s = db.prepare('SELECT id,name,code,hex FROM shades WHERE id=? AND active=1').get(Number(it.shadeId));
+        if (!s) return bad(res, `Choose a colour for ${p.name}.`);
+        shade = s;
+      }
     }
     lines.push({ p, v, qty, shade });
   }

@@ -180,3 +180,16 @@ footer.site a{color:#fff}
 .login h1{font-size:32px;margin-bottom:6px}
 .vrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:8px}
 @media(max-width:560px){.vrow{grid-template-columns:1fr 1fr}}
+
+/* paint preview + custom colour */
+.pic.paintpic{aspect-ratio:1/1;position:sticky}
+.scenes{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.92);padding:5px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.scenes button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.scenes button[aria-selected=true]{background:var(--deep);color:#fff}
+.sw.mix{background:conic-gradient(#e2433b,#f2c14e,#7bbf4e,#3fb8c9,#4a5fd0,#b04ac2,#e2433b);color:#fff;font:800 22px/1 'Bricolage Grotesque',sans-serif;display:grid;place-items:center;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mixer{background:#fff;border-radius:16px;padding:16px;margin-top:14px;display:grid;gap:12px}
+.mixer input[type=color]{width:64px;height:48px;padding:2px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.hexin{display:flex;align-items:center;gap:8px;font-weight:600}
+.hexin input{width:110px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);font-family:ui-monospace,monospace}
+.lt{display:grid;gap:6px;font-weight:600;font-size:15px}
+.lt input{width:100%;accent-color:var(--deep)}
