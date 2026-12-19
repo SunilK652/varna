@@ -1,0 +1,5 @@
+node_modules
+client/dist
+server/shop.db*
+server/.env
+.env
