@@ -30,7 +30,8 @@ function Shell({ children }) {
     <b>AHPL Admin</b>
     <NavLink end to="/admin" className={l}>Dashboard</NavLink><NavLink to="/admin/orders" className={l}>Orders</NavLink><NavLink to="/admin/products" className={l}>Products</NavLink><NavLink to="/admin/shades" className={l}>Paint shades</NavLink><NavLink to="/admin/settings" className={l}>Settings</NavLink><a href="/" target="_blank" rel="noreferrer">View shop</a>
     <button onClick={() => { token.clear(); nav('/admin/login'); }}>Sign out</button>
-  </div></header><main><div className="wrap">{children}</div></main></div>);
+  </div></header><main><div className="wrap">{children}</div></main>
+  <nav className="admtab" aria-label="Admin"><NavLink end to="/admin" className={l}>Dashboard</NavLink><NavLink to="/admin/orders" className={l}>Orders</NavLink><NavLink to="/admin/products" className={l}>Products</NavLink><NavLink to="/admin/shades" className={l}>Shades</NavLink><NavLink to="/admin/settings" className={l}>Settings</NavLink></nav></div>);
 }
 
 function Dashboard() {
@@ -44,8 +45,8 @@ function Dashboard() {
 function OrdersTable({ orders }) {
   if (!orders) return <p className="muted">Loading…</p>;
   if (!orders.length) return <p className="muted">No orders yet.</p>;
-  return (<div className="tblwrap"><table className="tbl"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody>
-    {orders.map(o => <tr key={o.id}><td><Link to="/admin/orders">{o.order_no}</Link><div className="muted" style={{ fontSize: 13 }}>{o.created_at}</div></td><td>{o.customer.name}<div className="muted" style={{ fontSize: 13 }}>{o.customer.phone}</div></td><td>{rupees(o.total)}</td><td><span className={'chip ' + o.payment_status}>{o.payment_method.toUpperCase()} · {o.payment_status}</span></td><td><span className={'chip ' + o.status}>{o.status}</span></td></tr>)}
+  return (<div className="tblwrap"><table className="tbl stack"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+    {orders.map(o => <tr key={o.id}><td data-l="Order"><Link to="/admin/orders">{o.order_no}</Link><div className="muted" style={{ fontSize: 13 }}>{o.created_at}</div></td><td data-l="Customer">{o.customer.name}<div className="muted" style={{ fontSize: 13 }}>{o.customer.phone}</div></td><td data-l="Total">{rupees(o.total)}</td><td data-l="Payment"><span className={'chip ' + o.payment_status}>{o.payment_method.toUpperCase()} · {o.payment_status}</span></td><td data-l="Status"><span className={'chip ' + o.status}>{o.status}</span></td></tr>)}
   </tbody></table></div>);
 }
 
@@ -73,8 +74,8 @@ function Products() {
   const [list, e, reload] = useLoad(() => api.aget('/admin/products'));
   const del = async p => { if (confirm(`Delete ${p.name}? This cannot be undone.`)) { await api.adel('/admin/products/' + p.id); reload(); } };
   return (<><div className="row2" style={{ justifyContent: 'space-between' }}><h1>Products</h1><Link className="btn dark" to="/admin/products/new">Add product</Link></div><Err e={e} />
-    <div className="box tblwrap"><table className="tbl"><thead><tr><th></th><th>Name</th><th>Type</th><th>Sizes and stock</th><th>Status</th><th></th></tr></thead><tbody>
-      {list?.map(p => <tr key={p.id}><td>{p.image ? <img className="thumb" src={img(p.image)} alt="" /> : <div className="thumb" />}</td><td><b>{p.name}</b><div className="muted" style={{ fontSize: 13 }}>{p.category}</div></td><td>{p.type}</td><td>{p.variants.map(v => <div key={v.label}>{v.label}: {rupees(v.price)} · {v.stock} in stock</div>)}</td><td><span className={'chip ' + (p.active ? 'delivered' : 'cancelled')}>{p.active ? 'Live' : 'Hidden'}</span></td><td><div className="row2"><Link className="btn sm dark" to={`/admin/products/${p.id}`}>Edit</Link><button className="btn sm danger" onClick={() => del(p)}>Delete</button></div></td></tr>)}
+    <div className="box tblwrap"><table className="tbl stack"><thead><tr><th></th><th>Name</th><th>Type</th><th>Sizes and stock</th><th>Status</th><th></th></tr></thead><tbody>
+      {list?.map(p => <tr key={p.id}><td data-l="" className="imgc">{p.image ? <img className="thumb" src={img(p.image)} alt="" /> : <div className="thumb" />}</td><td data-l="Name"><b>{p.name}</b><div className="muted" style={{ fontSize: 13 }}>{p.category}</div></td><td data-l="Type">{p.type}</td><td data-l="Sizes">{p.variants.map(v => <div key={v.label}>{v.label}: {rupees(v.price)} · {v.stock} in stock</div>)}</td><td data-l="Status"><span className={'chip ' + (p.active ? 'delivered' : 'cancelled')}>{p.active ? 'Live' : 'Hidden'}</span></td><td data-l=""><div className="row2"><Link className="btn sm dark" to={`/admin/products/${p.id}`}>Edit</Link><button className="btn sm danger" onClick={() => del(p)}>Delete</button></div></td></tr>)}
     </tbody></table></div></>);
 }
 
@@ -118,8 +119,8 @@ function Shades() {
     <form className="box form" onSubmit={add} style={{ maxWidth: 620 }}><h2>Add a shade</h2>
       <div className="cols2"><label>Name<input required value={n.name} onChange={x => setN({ ...n, name: x.target.value })} /></label><label>Code<input value={n.code} onChange={x => setN({ ...n, code: x.target.value })} placeholder="VR 214" /></label></div>
       <label>Colour<input type="color" value={n.hex} onChange={x => setN({ ...n, hex: x.target.value })} style={{ height: 48, padding: 4 }} /></label><div><button className="btn dark">Add shade</button></div></form>
-    <div className="box tblwrap"><table className="tbl"><thead><tr><th>Colour</th><th>Name</th><th>Code</th><th>Shown</th><th></th></tr></thead><tbody>
-      {list?.map(s => <tr key={s.id}><td><span className="dot" style={{ '--c': s.hex, width: 28, height: 28 }} /> <span className="muted">{s.hex}</span></td><td>{s.name}</td><td>{s.code}</td><td><input type="checkbox" checked={s.active} onChange={x => patch(s, { active: x.target.checked })} aria-label={`Show ${s.name}`} /></td><td><button className="btn sm danger" onClick={async () => { if (confirm(`Delete ${s.name}?`)) { await api.adel('/admin/shades/' + s.id); reload(); } }}>Delete</button></td></tr>)}
+    <div className="box tblwrap"><table className="tbl stack"><thead><tr><th>Colour</th><th>Name</th><th>Code</th><th>Shown</th><th></th></tr></thead><tbody>
+      {list?.map(s => <tr key={s.id}><td data-l="Colour"><span className="dot" style={{ '--c': s.hex, width: 28, height: 28 }} /> <span className="muted">{s.hex}</span></td><td data-l="Name">{s.name}</td><td data-l="Code">{s.code}</td><td data-l="Shown"><input type="checkbox" checked={s.active} onChange={x => patch(s, { active: x.target.checked })} aria-label={`Show ${s.name}`} /></td><td data-l=""><button className="btn sm danger" onClick={async () => { if (confirm(`Delete ${s.name}?`)) { await api.adel('/admin/shades/' + s.id); reload(); } }}>Delete</button></td></tr>)}
     </tbody></table></div></>);
 }
 

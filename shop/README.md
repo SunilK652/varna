@@ -7,6 +7,7 @@ One project with a React storefront, an admin portal and a Node.js API.
 - Order tracking by order number and phone still works.
 - Payments: cash on delivery works out of the box. UPI and cards turn on when you add Razorpay keys.
 - Admin portal at `/admin`: dashboard, orders (status, payment, notes), products (photos, sizes, prices, stock), paint shades, shipping settings.
+- Mobile-first: phone bottom menu, sticky Add to cart and Place order bars, 44 px touch targets, 16 px inputs (no iOS zoom), tablet layouts, and card-style lists in the admin portal on phones.
 - Stack: React 18 + Vite, Express, SQLite (better-sqlite3).
 
 ## Run it on your computer

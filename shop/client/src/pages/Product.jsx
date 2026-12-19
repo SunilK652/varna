@@ -35,6 +35,7 @@ export default function Product() {
     setP(null); setErr(''); setCustom(null);
     api.get('/products/' + slug).then(d => { setP(d); setV(d.variants.find(x => x.stock > 0) || d.variants[0]); if (d.type === 'paint') api.get('/shades').then(s => { setShades(s); setShadeId(s[0]?.id ?? null); }); }).catch(e => setErr(e.message));
   }, [slug]);
+  useEffect(() => { document.body.classList.add('has-bar'); return () => document.body.classList.remove('has-bar'); }, []);
   if (err) return <div className="wrap page"><p className="err">{err}</p><p style={{ marginTop: 16 }}><Link to="/shop">Back to shop</Link></p></div>;
   if (!p) return <div className="wrap page"><p className="muted">Loading…</p></div>;
   const paint = p.type === 'paint';
@@ -79,5 +80,8 @@ export default function Product() {
       </div>
       {!out && v.stock <= 10 && <p className="muted" style={{ marginTop: 14 }}>Only {v.stock} left.</p>}
     </div>
+    <div className="buybar"><div><b>{rupees(v.price * qty)}</b><small>{v.label}{shade ? ' · ' + shade.name : ''}</small></div>
+      <button className="btn dark" disabled={out || (paint && !shade)} onClick={() => add(item())}>{out ? 'Sold out' : 'Add to cart'}</button>
+      <button className="btn" disabled={out || (paint && !shade)} onClick={() => { add(item()); nav('/cart'); }}>Buy now</button></div>
   </div>);
 }

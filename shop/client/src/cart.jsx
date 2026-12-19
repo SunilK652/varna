@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from './api';
 
 const Ctx = createContext(null);
@@ -29,5 +30,5 @@ export function ShopProvider({ children }) {
     const shipping = !items.length || subtotal >= config.shipping.freeAbove ? 0 : config.shipping.flat;
     return { items, add, setQty, remove, clear, key, config, subtotal, shipping, total: subtotal + shipping, count: items.reduce((s, i) => s + i.qty, 0), toast };
   }, [items, config, toast]);
-  return <Ctx.Provider value={v}>{children}{toast && <div className="toast" role="status">{toast}</div>}</Ctx.Provider>;
+  return <Ctx.Provider value={v}>{children}{toast && <div className="toast" role="status">{toast}<Link to="/cart" onClick={() => setToast('')}>View cart</Link></div>}</Ctx.Provider>;
 }

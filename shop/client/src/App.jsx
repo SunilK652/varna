@@ -14,6 +14,17 @@ import AdminApp from './admin/AdminApp.jsx';
 
 function ScrollTop() { const { pathname } = useLocation(); useEffect(() => { window.scrollTo(0, 0); }, [pathname]); return null; }
 
+const Ic = { home: 'M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z', shop: 'M4 7h16l-1.5 12a1 1 0 01-1 .9H6.5a1 1 0 01-1-.9zM9 7a3 3 0 016 0', paint: 'M4 4h13a2 2 0 012 2v3a2 2 0 01-2 2H4zM11 11v3a2 2 0 002 2v4a1 1 0 001 1h1a1 1 0 001-1v-4a2 2 0 002-2v-1', cart: 'M3 4h2l2.5 11h10L20 7H6.5M9 20a1 1 0 100 .01M17 20a1 1 0 100 .01', user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0' };
+function TabBar() {
+  const { count } = useShop(); const { user } = useAuth();
+  const tabs = [['/', 'Home', 'home', true], ['/shop', 'Shop', 'shop'], ['/shop?c=paint', 'Paints', 'paint'], ['/cart', 'Cart', 'cart'], [user ? '/account' : '/login', user ? 'Account' : 'Sign in', 'user']];
+  const loc = useLocation();
+  const on = to => to === '/' ? loc.pathname === '/' : to.includes('?c=paint') ? loc.pathname === '/shop' && loc.search.includes('paint') : to === '/shop' ? loc.pathname === '/shop' && !loc.search.includes('paint') : loc.pathname.startsWith(to.split('?')[0]) || (to === '/login' && loc.pathname === '/login');
+  return (<nav className="tabbar" aria-label="Main">{tabs.map(([to, label, ic]) => (
+    <Link key={label} to={to} className={on(to) ? 'on' : ''} aria-current={on(to) ? 'page' : undefined}>
+      <span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={Ic[ic]} /></svg>{ic === 'cart' && count > 0 && <i>{count}</i>}</span>{label}</Link>))}</nav>);
+}
+
 function Layout() {
   const { count } = useShop();
   const { user } = useAuth();
@@ -23,11 +34,12 @@ function Layout() {
     <header className="nav"><div className="wrap">
       <Link className="logo" to="/"><b>AHPL</b><span>Abhivrudhi Herbals</span></Link>
       <nav>{nav}</nav>
+      <a className="call" href="tel:+919448041257" aria-label="Call customer care"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" /></svg></a>
       <Link className="acct" to={user ? '/account' : '/login'}>{user ? (user.name ? user.name.split(' ')[0] : 'Account') : 'Sign in'}</Link>
       <Link className="cartbtn" to="/cart" aria-label={`Cart, ${count} items`}>Cart <i>{count}</i></Link>
     </div></header>
-    <div className="mnav">{nav}</div>
     <Outlet />
+    <TabBar />
     <footer className="site"><div className="wrap"><span>© 2026 Abhivrudhi Herbals Pvt. Ltd., Bangalore 560 061. FSSAI Lic. 11217313000078</span><span>Customer care <a href="tel:+919448041257">94480 41257</a></span></div></footer>
   </>);
 }

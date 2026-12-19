@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import { useShop } from '../cart.jsx';
@@ -21,6 +21,7 @@ export default function Checkout() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const set = k => e => setF({ ...f, [k]: e.target.value });
+  useEffect(() => { document.body.classList.add('has-bar'); return () => document.body.classList.remove('has-bar'); }, []);
   if (!ready) return <div className="wrap page"><p className="muted">Loading…</p></div>;
   if (!user) return <Navigate to="/login?next=/checkout" replace />;
   if (!items.length) return <div className="wrap page empty"><h1>Your cart is empty</h1><Link className="btn dark" to="/shop">Shop products</Link></div>;
@@ -45,7 +46,7 @@ export default function Checkout() {
 
   return (<div className="wrap page">
     <h1>Checkout</h1>
-    <form className="two" onSubmit={submit}>
+    <form id="checkout" className="two" onSubmit={submit}>
       <div className="form">
         <label>Full name<input required value={f.name} onChange={set('name')} autoComplete="name" /></label>
         <div className="cols2">
@@ -74,5 +75,7 @@ export default function Checkout() {
         <button className="btn dark" disabled={busy}>{busy ? 'Placing order…' : method === 'online' ? 'Pay ' + rupees(total) : 'Place order'}</button>
       </aside>
     </form>
+    <div className="buybar"><div><b>{rupees(total)}</b><small>{shipping ? 'incl. shipping' : 'free shipping'}</small></div>
+      <button className="btn dark" form="checkout" disabled={busy}>{busy ? 'Placing order…' : method === 'online' ? 'Pay now' : 'Place order'}</button></div>
   </div>);
 }
