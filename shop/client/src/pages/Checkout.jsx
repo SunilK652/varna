@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth.jsx';
 import { useShop } from '../cart.jsx';
 import { api, rupees } from '../api';
 
@@ -13,23 +14,27 @@ function loadRazorpay() {
 export default function Checkout() {
   const { items, subtotal, shipping, total, config, clear } = useShop();
   const nav = useNavigate();
-  const [f, setF] = useState({ name: '', phone: '', email: '', address: '', city: '', state: 'Karnataka', pincode: '' });
+  const { user, ready, setUser } = useAuth();
+  const [f, setF] = useState({ name: user?.name || '', email: user?.email || '', address: user?.address || '', city: user?.city || '', state: user?.state || 'Karnataka', pincode: user?.pincode || '' });
+  const [save, setSave] = useState(true);
   const [method, setMethod] = useState('cod');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const set = k => e => setF({ ...f, [k]: e.target.value });
+  if (!ready) return <div className="wrap page"><p className="muted">Loading…</p></div>;
+  if (!user) return <Navigate to="/login?next=/checkout" replace />;
   if (!items.length) return <div className="wrap page empty"><h1>Your cart is empty</h1><Link className="btn dark" to="/shop">Shop products</Link></div>;
 
   async function submit(e) {
     e.preventDefault(); setErr(''); setBusy(true);
     try {
-      const r = await api.post('/orders', { customer: f, paymentMethod: method, items: items.map(i => ({ productId: i.productId, variant: i.variant, qty: i.qty, shadeId: i.shade?.id, customHex: i.shade?.custom ? i.shade.hex : undefined })) });
-      const done = () => { clear(); nav(`/order/${r.orderNo}`, { state: { phone: f.phone } }); };
+      const r = await api.upost('/orders', { customer: f, paymentMethod: method, items: items.map(i => ({ productId: i.productId, variant: i.variant, qty: i.qty, shadeId: i.shade?.id, customHex: i.shade?.custom ? i.shade.hex : undefined })) });
+      const done = () => { clear(); if (save) api.uput('/me', { ...f }).then(setUser).catch(() => {}); nav(`/order/${r.orderNo}`, { state: { phone: user.phone } }); };
       if (r.razorpay) {
         await loadRazorpay();
         const rz = new window.Razorpay({
           key: r.razorpay.keyId, amount: r.razorpay.amount, currency: 'INR', order_id: r.razorpay.orderId, name: 'Abhivrudhi Herbals', description: `Order ${r.orderNo}`,
-          prefill: { name: f.name, contact: f.phone, email: f.email },
+          prefill: { name: f.name, contact: user.phone, email: f.email },
           handler: async resp => { try { await api.post('/payments/verify', { orderNo: r.orderNo, ...resp }); done(); } catch (x) { setErr(x.message + ` Your order number is ${r.orderNo}. Call us if you were charged.`); setBusy(false); } },
           modal: { ondismiss: () => { setErr(`Payment was not completed. Your order ${r.orderNo} is saved. Call us on 94480 41257 to finish paying, or place a new order.`); setBusy(false); } }
         });
@@ -44,7 +49,7 @@ export default function Checkout() {
       <div className="form">
         <label>Full name<input required value={f.name} onChange={set('name')} autoComplete="name" /></label>
         <div className="cols2">
-          <label>Phone<input required inputMode="numeric" value={f.phone} onChange={set('phone')} autoComplete="tel" placeholder="10-digit mobile" /></label>
+          <label>Mobile (verified)<input value={'+91 ' + user.phone} disabled /></label>
           <label>Email (optional)<input type="email" value={f.email} onChange={set('email')} autoComplete="email" /></label>
         </div>
         <label>Address<textarea required value={f.address} onChange={set('address')} autoComplete="street-address" placeholder="House number, street, area" /></label>
@@ -53,6 +58,7 @@ export default function Checkout() {
           <label>State<input required value={f.state} onChange={set('state')} autoComplete="address-level1" /></label>
         </div>
         <label style={{ maxWidth: 220 }}>Pincode<input required inputMode="numeric" maxLength={6} value={f.pincode} onChange={set('pincode')} autoComplete="postal-code" /></label>
+        <label style={{ display: 'flex', gap: 10, alignItems: 'center', fontWeight: 500 }}><input type="checkbox" style={{ width: 'auto' }} checked={save} onChange={e => setSave(e.target.checked)} />Save this address to my profile</label>
         <b style={{ marginTop: 8 }}>Payment</b>
         <div className="paybox">
           <label><input type="radio" name="pay" checked={method === 'cod'} onChange={() => setMethod('cod')} />Cash on delivery</label>

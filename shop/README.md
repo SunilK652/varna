@@ -3,7 +3,8 @@
 One project with a React storefront, an admin portal and a Node.js API.
 
 - Shop: herbal products and natural paints. Paint products let the customer pick a colour and see a room preview.
-- Cart, checkout, order tracking by order number and phone.
+- Guests can browse and fill the cart. At checkout the customer signs in with their mobile number and a 6-digit OTP. No password. Signed-in customers get an account page with their orders and profile, and a saved delivery address.
+- Order tracking by order number and phone still works.
 - Payments: cash on delivery works out of the box. UPI and cards turn on when you add Razorpay keys.
 - Admin portal at `/admin`: dashboard, orders (status, payment, notes), products (photos, sizes, prices, stock), paint shades, shipping settings.
 - Stack: React 18 + Vite, Express, SQLite (better-sqlite3).
@@ -35,6 +36,20 @@ Set these environment variables on the host:
 | DB_FILE | optional path for the database file, for example `/data/shop.db` |
 
 Important: the database (`shop.db`) and uploaded photos (`server/uploads`) live on disk. Use a host with a persistent disk or volume (Render disk, Railway volume, a VPS) and keep both on it. On hosts with a temporary disk you will lose orders when it restarts. Back up `shop.db` regularly.
+
+## Customer login by mobile OTP
+
+While developing, leave `SMS_PROVIDER` empty: the OTP is shown on the login screen so you can test. In production the server refuses to run without a real SMS provider.
+
+To send real SMS, use MSG91 (built in):
+
+1. Create an MSG91 account and complete DLT registration (required for SMS in India). Create and get approval for an OTP template.
+2. Set `SMS_PROVIDER=msg91`, `MSG91_AUTHKEY` and `MSG91_TEMPLATE_ID` on the host.
+3. Test with a real number. Check MSG91's current API docs, because the request format can change.
+
+Another provider (Twilio, Fast2SMS and so on) can be added in `server/auth.js`, function `sendSms`.
+
+Safeguards in place: codes expire in 5 minutes, are stored hashed, allow 5 wrong tries, allow 3 requests per phone per 10 minutes and one per 30 seconds, and are rate-limited per IP.
 
 ## Online payments (Razorpay)
 

@@ -26,6 +26,7 @@ export default function Cart() {
         {shipping > 0 && <p className="muted" style={{ fontSize: 14 }}>Free shipping above {rupees(config.shipping.freeAbove)}. Add {rupees(config.shipping.freeAbove - subtotal)} more.</p>}
         <div className="row tot"><span>Total</span><span>{rupees(total)}</span></div>
         <Link className="btn dark" to="/checkout">Checkout</Link>
+        <p className="muted" style={{ fontSize: 14, marginTop: 10, textAlign: 'center' }}>You will sign in with your mobile number at the next step.</p>
       </aside>
     </div>
   </div>);

@@ -12,6 +12,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { db, getSetting, setSetting } from './db.js';
 import { seed } from './seed.js';
+import { mount as mountAuth, requireUser } from './auth.js';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const PROD = process.env.NODE_ENV === 'production';
@@ -30,6 +31,7 @@ app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://checkout.razorpay.com'], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'], fontSrc: ["'self'", 'https://fonts.gstatic.com'], imgSrc: ["'self'", 'data:'], frameSrc: ['https://api.razorpay.com'], connectSrc: ["'self'", 'https://lumberjack.razorpay.com', 'https://api.razorpay.com'] } } }));
 app.use(cors({ origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : true }));
 app.use(express.json({ limit: '100kb' }));
+mountAuth(app);
 
 const uploads = path.join(dir, 'uploads');
 fs.mkdirSync(uploads, { recursive: true });
@@ -50,10 +52,10 @@ const orderLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHe
 
 function orderNo() { return 'AH' + Date.now().toString(36).toUpperCase() + crypto.randomBytes(2).toString('hex').toUpperCase(); }
 
-app.post('/api/orders', orderLimiter, async (req, res) => {
+app.post('/api/orders', orderLimiter, requireUser, async (req, res) => {
   const b = req.body || {};
   const c = b.customer || {};
-  const customer = { name: str(c.name, 80), phone: str(c.phone, 15).replace(/\D/g, ''), email: str(c.email, 120), address: str(c.address, 300), city: str(c.city, 80), state: str(c.state, 80), pincode: str(c.pincode, 6) };
+  const customer = { name: str(c.name, 80), phone: req.user.phone, email: str(c.email, 120), address: str(c.address, 300), city: str(c.city, 80), state: str(c.state, 80), pincode: str(c.pincode, 6) };
   if (customer.name.length < 2) return bad(res, 'Enter your name.');
   if (!/^\d{10}$/.test(customer.phone.slice(-10)) || customer.phone.length < 10) return bad(res, 'Enter a 10-digit phone number.');
   if (customer.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(customer.email)) return bad(res, 'Enter a valid email or leave it empty.');
@@ -111,8 +113,8 @@ app.post('/api/orders', orderLimiter, async (req, res) => {
       v.stock -= l.qty;
       db.prepare('UPDATE products SET variants=? WHERE id=?').run(JSON.stringify(vs), l.p.id);
     }
-    db.prepare('INSERT INTO orders(order_no,customer,items,subtotal,shipping,total,payment_method,razorpay_order_id) VALUES(?,?,?,?,?,?,?,?)')
-      .run(no, JSON.stringify(customer), JSON.stringify(items), subtotal, shipping, total, method, rzp?.id || null);
+    db.prepare('INSERT INTO orders(order_no,customer,items,subtotal,shipping,total,payment_method,razorpay_order_id,user_id) VALUES(?,?,?,?,?,?,?,?,?)')
+      .run(no, JSON.stringify(customer), JSON.stringify(items), subtotal, shipping, total, method, rzp?.id || null, req.user.id);
   });
   try { tx(); } catch (e) { return bad(res, e.message === 'STOCK' ? 'Some items just sold out. Update your cart.' : 'Could not place the order.', 409); }
   res.status(201).json({ orderNo: no, total, paymentMethod: method, razorpay: rzp ? { orderId: rzp.id, amount: rzp.amount, keyId: KEY_ID } : null });
@@ -145,11 +147,11 @@ app.post('/api/admin/login', loginLimiter, (req, res) => {
   const email = str(req.body?.email, 120).toLowerCase();
   const a = db.prepare('SELECT * FROM admins WHERE email=?').get(email);
   if (!a || !bcrypt.compareSync(String(req.body?.password || ''), a.password_hash)) return bad(res, 'Wrong email or password.', 401);
-  res.json({ token: jwt.sign({ id: a.id, email: a.email }, JWT_SECRET, { expiresIn: '12h' }) });
+  res.json({ token: jwt.sign({ id: a.id, email: a.email, role: 'admin' }, JWT_SECRET, { expiresIn: '12h' }) });
 });
 const auth = (req, res, next) => {
   const t = (req.headers.authorization || '').replace(/^Bearer /, '');
-  try { req.admin = jwt.verify(t, JWT_SECRET); next(); } catch { bad(res, 'Please sign in again.', 401); }
+  try { const p = jwt.verify(t, JWT_SECRET); if (p.role !== 'admin') throw new Error('role'); req.admin = p; next(); } catch { bad(res, 'Please sign in again.', 401); }
 };
 const admin = express.Router();
 admin.use(auth);
