@@ -1,5 +1,5 @@
 import { Routes, Route, NavLink, Link, Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useShop } from './cart.jsx';
 import Home from './pages/Home.jsx';
 import Shop from './pages/Shop.jsx';
@@ -11,6 +11,29 @@ import Login from './pages/Login.jsx';
 import Account from './pages/Account.jsx';
 import { useAuth } from './auth.jsx';
 import AdminApp from './admin/AdminApp.jsx';
+
+function InstallPrompt() {
+  const [ev, setEv] = useState(null); const [ios, setIos] = useState(false); const [hide, setHide] = useState(true);
+  useEffect(() => {
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    let dismissed = false; try { dismissed = Date.now() - Number(localStorage.getItem('installDismissed') || 0) < 14 * 864e5; } catch {}
+    if (standalone || dismissed) return;
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+    if (isIos) { setIos(true); setHide(false); }
+    const on = e => { e.preventDefault(); setEv(e); setHide(false); };
+    window.addEventListener('beforeinstallprompt', on);
+    window.addEventListener('appinstalled', () => setHide(true));
+    return () => window.removeEventListener('beforeinstallprompt', on);
+  }, []);
+  if (hide || (!ev && !ios)) return null;
+  const close = () => { setHide(true); try { localStorage.setItem('installDismissed', String(Date.now())); } catch {} };
+  return (<div className="install" role="dialog" aria-label="Install the app">
+    <img src="/icons/icon-192.png" alt="" width="44" height="44" />
+    <div><b>Add the shop to your home screen</b><small>{ios ? 'Tap the Share button, then "Add to Home Screen".' : 'Open it like an app, with one tap.'}</small></div>
+    {ev && <button className="btn sm" onClick={async () => { ev.prompt(); await ev.userChoice.catch(() => {}); setEv(null); setHide(true); }}>Install</button>}
+    <button className="x" onClick={close} aria-label="Not now">×</button>
+  </div>);
+}
 
 function ScrollTop() { const { pathname } = useLocation(); useEffect(() => { window.scrollTo(0, 0); }, [pathname]); return null; }
 
@@ -40,6 +63,7 @@ function Layout() {
     </div></header>
     <Outlet />
     <TabBar />
+    <InstallPrompt />
     <footer className="site"><div className="wrap"><span>© 2026 Abhivrudhi Herbals Pvt. Ltd., Bangalore 560 061. FSSAI Lic. 11217313000078</span><span>Customer care <a href="tel:+919448041257">94480 41257</a></span></div></footer>
   </>);
 }

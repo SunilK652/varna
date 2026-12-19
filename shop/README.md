@@ -8,6 +8,7 @@ One project with a React storefront, an admin portal and a Node.js API.
 - Payments: cash on delivery works out of the box. UPI and cards turn on when you add Razorpay keys.
 - Admin portal at `/admin`: dashboard, orders (status, payment, notes), products (photos, sizes, prices, stock), paint shades, shipping settings.
 - Mobile-first: phone bottom menu, sticky Add to cart and Place order bars, 44 px touch targets, 16 px inputs (no iOS zoom), tablet layouts, and card-style lists in the admin portal on phones.
+- Installable app (PWA): customers can add the shop to their phone's home screen. Android shows an Install button; iPhone shows a hint to use Share, then Add to Home Screen. The service worker caches only static files and photos, never orders or API data. Replace the icons in `client/public/icons/` with the client's logo (192, 512, maskable 512 and a 180 apple-touch icon). After changing the service worker, bump `VERSION` in `client/public/sw.js`.
 - Stack: React 18 + Vite, Express, SQLite (better-sqlite3).
 
 ## Run it on your computer

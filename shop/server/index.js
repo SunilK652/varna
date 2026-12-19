@@ -221,7 +221,11 @@ app.use('/api', (_req, res) => bad(res, 'Not found', 404));
 // ---------- serve built client ----------
 const dist = path.join(dir, '..', 'client', 'dist');
 if (fs.existsSync(dist)) {
-  app.use(express.static(dist, { maxAge: '1h', index: false }));
+  app.use(express.static(dist, { maxAge: '1h', index: false, setHeaders: (res, p) => {
+    if (p.endsWith('sw.js') || p.endsWith('offline.html')) res.setHeader('Cache-Control', 'no-cache');
+    if (p.endsWith('.webmanifest')) res.setHeader('Content-Type', 'application/manifest+json');
+    if (p.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } }));
   app.get('/{*splat}', (_req, res) => res.sendFile(path.join(dist, 'index.html')));
 }
 app.use((err, _req, res, _next) => { console.error(err); bad(res, err.code === 'LIMIT_FILE_SIZE' ? 'Image is over 3 MB.' : 'Something went wrong.', 500); });
